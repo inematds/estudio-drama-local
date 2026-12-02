@@ -1,5 +1,7 @@
 # estudio-drama-local
 
+[![Estudio — Drama en tu PC](guia/assets/banner-es.jpg)](https://inematds.github.io/estudio-drama-local/guia/es/)
+
 🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · **🇪🇸 Español**
 
 ## Qué es
@@ -19,6 +21,16 @@ El método tiene nombre: **estudio por ruta**. La misma secuencia de 14 prompts 
 
 Por qué no "todo local" para todos: MiniMax H3 en fp8 carga ~54 GB de pesos y pidió ~60 GB libres en nuestra medición.
 Una placa de juego de 24 GB no carga ese modelo tal como se distribuye.
+
+## 📖 Guía de uso
+
+Guía completa, con las 3 rutas animadas y el pedido para copiar: **https://inematds.github.io/estudio-drama-local/guia/es/**
+
+## Cómo empezar (sin programar)
+
+Abre Claude Code en una carpeta nueva y pega:
+
+> Lee el repositorio https://github.com/inematds/estudio-drama-local (el README, el archivo ferramentas/modelos.json y prompts/prompts.md). Copia el kit a esta carpeta y corre el medidor (ferramentas/checar_pc.py) en esta computadora. Dime, en lenguaje simple, qué ruta cabe aquí (local, mixta o sin tarjeta) y por qué, qué se instalaría, cuánto espacio ocupa y cuánto cuesta por episodio. No descargues ni instales nada antes de mi sí, y antes de cada descarga muéstrame el nombre, el tamaño y la licencia del modelo. Todo trabajo pesado corre dentro de ferramentas/guarda.sh, uno a la vez. Con mi sí, sigue el pedido P01 de mi ruta y haz el plan de prueba del P02.
 
 ## Qué hay aquí
 

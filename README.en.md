@@ -1,5 +1,7 @@
 # estudio-drama-local
 
+[![Studio — Drama on your PC](guia/assets/banner-en.jpg)](https://inematds.github.io/estudio-drama-local/guia/en/)
+
 🇧🇷 [Português](README.md) · **🇺🇸 English** · 🇪🇸 [Español](README.es.md)
 
 ## What it is
@@ -19,6 +21,16 @@ The method has a name: **studio by route**. The same sequence of 14 prompts serv
 
 Why not "all local" for everyone: MiniMax H3 in fp8 loads ~54 GB of weights and needed ~60 GB free in our measurement.
 A 24 GB gaming card can't load this model as it is distributed.
+
+## 📖 User guide
+
+Full guide, with the 3 animated routes and the prompt to copy: **https://inematds.github.io/estudio-drama-local/guia/en/**
+
+## Getting started (no coding)
+
+Open Claude Code in a new folder and paste:
+
+> Read the repository https://github.com/inematds/estudio-drama-local (the README, the file ferramentas/modelos.json and prompts/prompts.md). Copy the kit into this folder and run the meter (ferramentas/checar_pc.py) on this computer. Tell me, in plain language, which route fits here (local, mixed or no card) and why, what would be installed, how much space it takes and how much it costs per episode. Do not download or install anything before my yes, and before each download show me the model's name, size and license. Every heavy job runs inside ferramentas/guarda.sh, one at a time. With my yes, follow request P01 for my route and make the test plan from P02.
 
 ## What's in here
 
