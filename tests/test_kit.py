@@ -76,3 +76,10 @@ def test_guarda_derruba_sem_folga(tmp_path):
 def test_guarda_uso_errado():
     r = subprocess.run(['bash', str(RAIZ / 'ferramentas/guarda.sh'), '10', 'sleep', '1'], capture_output=True, text=True)
     assert r.returncode == 2
+
+
+def test_windows_avisa_o_wsl():
+    rota, motivos = checar_pc.decidir({'placa': 'NVIDIA RTX 4070', 'vram_gb': 12.0, 'unificada': False,
+                                        'ram_gb': 32.0, 'disco_gb': 500.0, 'sistema': 'Windows'})
+    assert rota == 'misto'
+    assert any('WSL' in x for x in motivos)

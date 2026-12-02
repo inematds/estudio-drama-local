@@ -10,15 +10,17 @@ Cada prompt diz o que muda em cada rota. Os trechos entre `<…>` são seus.
 
 ### P01 · Instalar o que a sua rota pede
 ```
-Leia o kit https://github.com/inematds/estudio-drama-local (README, rotas.md e ferramentas/modelos.json).
+Leia o kit https://github.com/inematds/estudio-drama-local (README e ferramentas/modelos.json).
 O checar_pc.py deu a rota <local | misto | sem placa> nesta máquina.
 Instale só o que essa rota pede. Me pergunte ANTES de cada download, dizendo o nome, o tamanho e a licença
 (abra a página oficial do modelo e confira se o uso que eu quero é permitido no meu país).
 Todo programa pesado roda dentro do ferramentas/guarda.sh com 10 GB de folga, e um de cada vez.
+Se eu estiver no Windows, me guie para instalar o WSL (o Linux de graça dentro do Windows) e rode o kit lá dentro.
+Se a rota pedir uma conta ou chave (Agnes, Kling), me mostre o site, o passo a passo para criar e onde guardar a chave, sem colocá-la no chat.
 ```
 - **local:** ComfyUI + MiniMax H3 (imagem e vídeo) e, se quiser boca sincronizada, o LongCat-Avatar.
-- **misto:** clone o https://github.com/inematds/motor-microdramas (imagem Agnes grátis, voz local, câmera em código, painel pronto).
-- **sem placa:** clone o https://github.com/inematds/microdrama-diario (Codex + Kling pela assinatura).
+- **misto:** clone o https://github.com/inematds/motor-microdramas (imagem Agnes grátis: conta grátis em agnes-ai.com e a chave no .env; voz local, câmera em código, painel pronto).
+- **sem placa:** clone o https://github.com/inematds/microdrama-diario (imagens pelo Codex, que vem no plano do ChatGPT; clipes pelo Kling, que gasta crédito).
 
 ### P02 · Um plano de teste, do começo ao fim
 ```

@@ -17,7 +17,7 @@ O método tem nome: **estúdio por rota**. A mesma sequência de 14 prompts serv
 |---|---|---|---|
 | **Tudo no seu PC** | placa com ~60 GB livres (DGX Spark, estação de trabalho) | ComfyUI + MiniMax H3 (imagem e vídeo), lip-sync opcional | parcial: H3 e LongCat-Avatar rodaram num DGX Spark |
 | **Misto** | PC com placa NVIDIA comum (8 a 48 GB) | imagem grátis na nuvem (Agnes), voz local, câmera em código, painel pronto do [motor-microdramas](https://github.com/inematds/motor-microdramas) | sim: piloto de 8 min, 4 episódios |
-| **Sem placa** | notebook, Mac, PC sem NVIDIA | imagens pelo Codex, clipes pelo Kling (gasta crédito), com o [microdrama-diario](https://github.com/inematds/microdrama-diario) | sim: 2 episódios de exemplo |
+| **Sem placa** | notebook, Mac, PC sem NVIDIA | imagens pelo Codex (vem no plano do ChatGPT), clipes pelo Kling (gasta crédito), com o [microdrama-diario](https://github.com/inematds/microdrama-diario) | sim: 2 episódios de exemplo |
 
 Por que não "tudo local" para todo mundo: o MiniMax H3 em fp8 carrega ~54 GB de pesos e pediu ~60 GB livres na nossa medição.
 Uma placa de jogo de 24 GB não carrega esse modelo como ele é distribuído.
@@ -61,17 +61,17 @@ Legenda: 🧠 você + Claude Code · ⚙️ ferramenta do kit · 🎬 modelo ou 
 ## Quanto custa
 
 - **Rota local:** zero por episódio em IA; você paga o plano do Claude e a energia.
-- **Rota misto:** zero por episódio (Agnes grátis com chave própria, voz e câmera locais).
+- **Rota misto:** zero por episódio (Agnes grátis: conta em agnes-ai.com e a chave própria, voz e câmera locais).
 - **Rota sem placa:** imagens no seu plano do ChatGPT; Kling ≈ 9 créditos por segundo em 720p com som (medido no microdrama-diario).
 
 ## Instalação técnica
 
-Python 3.10+ (só biblioteca padrão), Bash, o Claude Code. Linux, ou Mac na rota sem placa.
+Python 3.10+ (só biblioteca padrão), Bash, o Claude Code. Linux, ou Mac na rota sem placa. No Windows, dentro do WSL (o Linux grátis do Windows; não testado por nós).
 
 ```bash
 python3 ferramentas/checar_pc.py
 ferramentas/guarda.sh 10 -- python3 main.py --listen 127.0.0.1     # exemplo: ComfyUI protegido
-python3 -m pytest tests -q                                          # 8 testes, sem rede e sem placa
+python3 -m pytest tests -q                                          # 9 testes, sem rede e sem placa
 ```
 
 ## Antes de baixar um modelo

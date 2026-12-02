@@ -17,6 +17,10 @@ MODELOS = json.loads((AQUI / 'modelos.json').read_text())
 DISCO_LOCAL_GB = 120          # pesos do H3 (~54 GB) + ComfyUI + folga para vídeos
 
 
+WINDOWS = ('Windows: rode o kit dentro do WSL, o Linux que a Microsoft oferece de graça dentro do Windows '
+           '(o guarda.sh e a voz local precisam dele). Nós testamos só em Linux.')
+
+
 def medir():
     m = {'placa': None, 'vram_gb': 0.0, 'unificada': False, 'ram_gb': 0.0, 'disco_gb': 0.0, 'sistema': platform.system()}
     try:
@@ -52,6 +56,8 @@ def decidir(m):
     mem_modelo = m['ram_gb'] if m['unificada'] else m['vram_gb']
     nvidia = bool(m['placa']) and 'apple' not in (m['placa'] or '').lower()
     motivos = []
+    if m.get('sistema') == 'Windows':
+        motivos.append(WINDOWS)
     local = MODELOS['rotas']['local']
     if nvidia and mem_modelo >= local['minimo_gb'] and m['disco_gb'] >= DISCO_LOCAL_GB:
         motivos.append(f'{mem_modelo:g} GB para os modelos (precisa de {local["minimo_gb"]}) e {m["disco_gb"]:g} GB de disco livre')
