@@ -1,0 +1,39 @@
+{
+  "_nota": "Memória medida só onde diz 'medido'. O resto: confira na página oficial do modelo antes de baixar (tamanho, licença e país).",
+  "rotas": {
+    "local": {
+      "nome": "Tudo no seu PC",
+      "minimo_gb": 60,
+      "por_que": "O MiniMax H3 (imagem e vídeo) em fp8 carrega ~54 GB de pesos; medido num DGX Spark (128 GB unificados) com folga de ~60 GB livres.",
+      "testado": "parcial: MiniMax H3 e LongCat-Avatar rodaram no DGX Spark; os outros não foram testados por nós"
+    },
+    "misto": {
+      "nome": "Misto: imagem grátis na nuvem, voz e montagem no PC",
+      "minimo_gb": 8,
+      "por_que": "Imagem pelo Agnes (grátis, chave própria), movimento de câmera em código (FFmpeg) e voz local no chatterbox, que pede placa NVIDIA.",
+      "testado": "sim: piloto de 8 min e 4 episódios com o motor-microdramas"
+    },
+    "sem_placa": {
+      "nome": "Sem placa de vídeo forte",
+      "minimo_gb": 0,
+      "por_que": "Imagens pelo Codex (plano do ChatGPT) e clipes pelo Kling (assinatura, gasta crédito), com o microdrama-diario.",
+      "testado": "sim: dois episódios de exemplo com o microdrama-diario"
+    }
+  },
+  "modelos": [
+    {"papel": "imagem e vídeo", "modelo": "MiniMax H3 (ComfyUI)", "pesos_gb": 54, "memoria": "~60 GB livres (medido)", "testado": true,
+     "cuidado": "Sozinho na placa: junto com outro render derrubou a máquina de teste. Suba o ComfyUI com --disable-dynamic-vram --disable-pinned-memory --cache-none."},
+    {"papel": "boca no tempo da voz (lip-sync)", "modelo": "LongCat-Video-Avatar", "pesos_gb": null, "memoria": "chegou a 111 GB (medido)", "testado": true,
+     "cuidado": "O teto do systemd não enxerga a memória da placa em memória unificada: use o guarda.sh."},
+    {"papel": "vozes com emoção", "modelo": "Fish Audio (drama)", "pesos_gb": null, "memoria": "não medido", "testado": false,
+     "cuidado": "Alternativa testada: chatterbox (inemavox), clona o timbre de 10 s de voz."},
+    {"papel": "música", "modelo": "Stable Audio", "pesos_gb": null, "memoria": "não medido", "testado": false,
+     "cuidado": "Alternativa testada: trilha livre baixada (Freesound) com licença conferida."},
+    {"papel": "legenda", "modelo": "Qwen3-ASR", "pesos_gb": null, "memoria": "não medido", "testado": false,
+     "cuidado": "Alternativa testada: Whisper local (faster-whisper)."},
+    {"papel": "nitidez do vídeo", "modelo": "SeedVR2", "pesos_gb": null, "memoria": "não medido", "testado": false,
+     "cuidado": "Opcional; o filme sai sem ele."},
+    {"papel": "rosto igual em todo plano (treino)", "modelo": "LoRA de rosto", "pesos_gb": null, "memoria": "não medido", "testado": false,
+     "cuidado": "Alternativa testada: ficha de referência do personagem passada como imagem de referência em cada plano."}
+  ]
+}
