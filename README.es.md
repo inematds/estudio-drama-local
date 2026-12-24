@@ -41,6 +41,24 @@ Abre Claude Code en una carpeta nueva y pega:
 | `ferramentas/modelos.json` | los modelos de cada rol, con la memoria **medida** o "no medido", y la alternativa probada |
 | `prompts/prompts.md` | los 14 prompts, con lo que cambia en cada ruta |
 
+## Qué incluye el kit
+
+Este kit te ayuda a descubrir qué aguanta tu computadora antes de bajar modelos de IA y a producir tu novela corta paso a paso con Claude Code. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Medidor de la computadora](ferramentas/checar_pc.py)**: lee la tarjeta de video, la memoria y el espacio libre en el disco, dice cuál de las tres rutas cabe y explica por qué. Usa Python.
+- **[Guardia de la memoria](ferramentas/guarda.sh)**: vigila la memoria libre del sistema cada 2 segundos y detiene el trabajo pesado si baja del límite. Corre en Linux.
+- **[Lista de rutas y modelos](ferramentas/modelos.json)**: muestra qué modelo de IA usa cada tarea, qué se probó, cuánta memoria se midió y qué precauciones tomar. También indica qué falta medir.
+- **[Pedidos para montar el estudio (1 a 3) (en portugués)](prompts/prompts.md)**: guían a la IA para que instale lo que pide tu ruta, haga un plan de prueba y cree el panel de control.
+- **[Pedidos para planear la serie (4 a 7) (en portugués)](prompts/prompts.md)**: le piden a la IA que prepare las fichas de los personajes, las voces de muestra y la memoria de la serie, y que escriba el guion contigo.
+- **[Pedidos para producir el episodio (8 a 14) (en portugués)](prompts/prompts.md)**: te guían para generar imágenes, animaciones y diálogos, hacer correcciones, correr la cola de noche y exportar el episodio en vertical. La sincronización de labios solo está disponible en la ruta local.
+
+**Qué más incluye**
+
+- **[Simulador de otra computadora](ferramentas/checar_pc.py)**: te dice qué ruta cabe en una máquina que todavía no tienes, según la memoria y el espacio en disco que indiques.
+- **[Pruebas automáticas](tests/test_kit.py)**: verifican el medidor, la lista de modelos y el guardia sin internet ni tarjeta de video. Son 9 pruebas en Python.
+
 ## El proceso, de principio a fin
 
 Leyenda: 🧠 tú + Claude Code · ⚙️ herramienta del kit · 🎬 modelo o servicio

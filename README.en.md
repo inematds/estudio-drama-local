@@ -41,6 +41,24 @@ Open Claude Code in a new folder and paste:
 | `ferramentas/modelos.json` | the models for each role, with the **measured** memory or "not measured", and the tested alternative |
 | `prompts/prompts.md` | the 14 prompts, with what changes in each route |
 
+## What’s in the kit
+
+This kit helps you find out what your computer can handle before downloading AI models, then use Claude Code to produce your short drama step by step. Here’s what you get:
+
+**The main parts**
+
+- **[Computer meter](ferramentas/checar_pc.py)**: reads your graphics card, memory and free disk space, tells you which of the three routes fits and explains why. It uses Python.
+- **[Memory guard](ferramentas/guarda.sh)**: checks free system memory every 2 seconds and shuts down the heavy job if memory falls below the limit. It runs on Linux.
+- **[List of routes and models](ferramentas/modelos.json)**: lists the AI model for each task, what was tested, how much memory was measured and what to watch for. It flags measurements that are still pending.
+- **[Requests to set up the studio (1 to 3) (in Portuguese)](prompts/prompts.md)**: guide the AI through installing what your route needs, making a test plan and creating the studio panel.
+- **[Requests to plan the series (4 to 7) (in Portuguese)](prompts/prompts.md)**: ask the AI to make character sheets, provide sample voices, set up the series memory and write the script with you.
+- **[Requests to produce the episode (8 to 14) (in Portuguese)](prompts/prompts.md)**: guide image creation, animation, dialogue, revisions, the overnight queue and vertical export. Lip sync is available only on the local route.
+
+**What else comes with the kit**
+
+- **[Computer simulator](ferramentas/checar_pc.py)**: shows which route would fit a computer you don't have yet, based on the memory and disk space you enter.
+- **[Automated tests](tests/test_kit.py)**: check the meter, model list and guard without an internet connection or a graphics card. There are 9 Python tests.
+
 ## The process, from start to finish
 
 Legend: 🧠 you + Claude Code · ⚙️ kit tool · 🎬 model or service

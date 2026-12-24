@@ -41,6 +41,24 @@ Abra o Claude Code numa pasta nova e cole:
 | `ferramentas/modelos.json` | os modelos de cada papel, com a memória **medida** ou "não medido", e a alternativa testada |
 | `prompts/prompts.md` | os 14 prompts, com o que muda em cada rota |
 
+## O que vem no kit
+
+Este kit serve para você descobrir o que o seu computador aguenta antes de baixar modelos de IA e, com o Claude Code, produzir sua novela curta passo a passo. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Medidor do computador](ferramentas/checar_pc.py)**: lê a placa de vídeo, a memória e o disco livre, diz qual das três rotas cabe e explica o motivo. Usa Python.
+- **[Guarda da memória](ferramentas/guarda.sh)**: vigia a memória livre do sistema a cada 2 segundos e encerra o trabalho pesado se ela cair abaixo do limite. Roda em Linux.
+- **[Lista de rotas e modelos](ferramentas/modelos.json)**: mostra o modelo de IA de cada tarefa, o que foi testado, a memória medida e os cuidados. O que falta medir vem avisado.
+- **[Pedidos para montar o estúdio (1 a 3)](prompts/prompts.md)**: orientam a IA a instalar o que a sua rota pede, fazer um plano de teste e criar o painel de controle.
+- **[Pedidos para planejar a série (4 a 7)](prompts/prompts.md)**: pedem à IA as fichas dos personagens, as vozes de amostra, a memória da série e o roteiro escrito com você.
+- **[Pedidos para produzir o episódio (8 a 14)](prompts/prompts.md)**: guiam imagens, animação, falas, correções, fila da noite e exportação em pé. A boca sincronizada é só da rota local.
+
+**O que vem junto**
+
+- **[Simulador de outro computador](ferramentas/checar_pc.py)**: mostra a rota de uma máquina que você ainda não tem, a partir da memória e do disco que você informa.
+- **[Testes automáticos](tests/test_kit.py)**: conferem o medidor, a lista de modelos e o guarda, sem internet e sem placa de vídeo. São 9 testes em Python.
+
 ## O processo, do início ao fim
 
 Legenda: 🧠 você + Claude Code · ⚙️ ferramenta do kit · 🎬 modelo ou serviço
